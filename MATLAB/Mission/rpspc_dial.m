@@ -52,9 +52,9 @@ SNR_ON = N_ON ./ (sqrt(2)*sqrt(N_ON + N_OFF + mN_amb + mN_det)) %[output:9ad4bbb
 SNR_OFF = N_OFF ./ (sqrt(2)*sqrt(N_ON + N_OFF + mN_amb + mN_det)) %[output:712665ba]
 %[text] ## XN2O Precision
 sigma_XN2O = (XN2O ./ (2*DAOD)) .* sqrt(SNR_ON.^(-2) + SNR_OFF.^(-2));
-fprintf('sigma_XN2O = %.3f ppb', sigma_XN2O*1E9); %[output:758a3df7]
+fprintf('sigma_XN2O = %.3f ppb', sigma_XN2O*1e9); %[output:758a3df7]
 
-% plot(tele_A, sigma_XN2O*1E9);
+% plot(tele_A, sigma_XN2O*1e9);
 
 %[appendix]{"version":"1.0"}
 %---

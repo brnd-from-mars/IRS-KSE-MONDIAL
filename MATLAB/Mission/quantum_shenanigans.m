@@ -27,35 +27,35 @@ n_s = sellmeier(lambda_s, T);
 n_p = sellmeier(lambda_p, T);
 n_u = sellmeier(lambda_u, T);
 
-plot(lambda_s * 1E9, lambda_u * 1E9); %[output:0f58812f]
+plot(lambda_s * 1e9, lambda_u * 1e9); %[output:0f58812f]
 disp((lambda_s(end) - lambda_s(1)) / (lambda_u(end) - lambda_u(1))); %[output:92760bc7]
 
 Delta_k = 2 * pi * ((n_u ./ lambda_u) - (n_s ./ lambda_s) - (n_p ./ lambda_p) - (1/Lambda));
-plot(lambda_s * 1E9, Delta_k); %[output:03363b79]
+plot(lambda_s * 1e9, Delta_k); %[output:03363b79]
 
 L = 0.01;
 H_C = sinc(Delta_k*L/2/pi).^2;
-plot(lambda_s * 1E9, H_C, 'DisplayName', 'L = 10 mm'); %[output:6d1982e7]
+plot(lambda_s * 1e9, H_C, 'DisplayName', 'L = 10 mm'); %[output:6d1982e7]
 hold on; %[output:6d1982e7]
 
 L = 0.02;
 H_C = sinc(Delta_k*L/2/pi).^2;
-plot(lambda_s * 1E9, H_C, 'DisplayName', 'L = 20 mm'); %[output:6d1982e7]
+plot(lambda_s * 1e9, H_C, 'DisplayName', 'L = 20 mm'); %[output:6d1982e7]
 hold on; %[output:6d1982e7]
 
 L = 0.04;
 H_C = sinc(Delta_k*L/2/pi).^2;
-plot(lambda_s * 1E9, H_C, 'DisplayName', 'L = 40 mm'); %[output:6d1982e7]
+plot(lambda_s * 1e9, H_C, 'DisplayName', 'L = 40 mm'); %[output:6d1982e7]
 hold off; %[output:6d1982e7]
 
 legend(); %[output:6d1982e7]
 
 lambda = 0.5E-6:0.1E-6:5E-6;
 n = sellmeier(lambda, 0);
-plot(lambda * 1E9, n); %[output:66aa18f1]
+plot(lambda * 1e9, n); %[output:66aa18f1]
 hold on; %[output:66aa18f1]
 n = sellmeier(lambda, 40);
-plot(lambda * 1E9, n); %[output:66aa18f1]
+plot(lambda * 1e9, n); %[output:66aa18f1]
 hold off; %[output:66aa18f1]
 
 %[appendix]{"version":"1.0"}
