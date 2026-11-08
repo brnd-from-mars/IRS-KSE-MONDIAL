@@ -6,7 +6,7 @@ classdef Laser < SWaP & handle
     methods
         function self = Laser(type)
             arguments
-                type (1, 1) LaserType
+                type (1, 1) LaserType = LaserType.Pulsed
             end
             
             self = self@SWaP([200 190  62; ...

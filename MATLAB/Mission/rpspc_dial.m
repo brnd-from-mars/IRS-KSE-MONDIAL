@@ -59,7 +59,7 @@ fprintf('sigma_XN2O = %.3f ppb', sigma_XN2O*1e9); %[output:758a3df7]
 %[appendix]{"version":"1.0"}
 %---
 %[metadata:view]
-%   data: {"layout":"onright","rightPanelPercent":27.9}
+%   data: {"layout":"onright","rightPanelPercent":8.9}
 %---
 %[output:4999acd4]
 %   data: {"dataType":"textualVariable","outputData":{"name":"T_ON","value":"0.3230"}}
