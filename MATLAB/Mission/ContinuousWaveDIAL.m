@@ -1,6 +1,5 @@
 classdef ContinuousWaveDIAL < DIAL & handle
     properties
-
     end
 
     properties (Constant, Access = protected)

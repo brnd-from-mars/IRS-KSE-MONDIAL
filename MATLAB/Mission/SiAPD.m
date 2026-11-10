@@ -5,9 +5,9 @@ classdef SiAPD < Detector & handle
     methods
         function self = SiAPD(quantumEfficiency, noiseFactor, darkCurrent_cnt_s)
             arguments
-                quantumEfficiency (1, 1) {isnumeric} = 0.5
-                noiseFactor (1, 1) {isnumeric} = 1.0
-                darkCurrent_cnt_s (1, 1) {isnumeric} = 10
+                quantumEfficiency (1, 1) {isnumeric} = 0.5;
+                noiseFactor (1, 1) {isnumeric} = 1.0;
+                darkCurrent_cnt_s (1, 1) {isnumeric} = 10;
             end
 
             self = self@Detector(DetectorType.SiAPD, 862e-9);

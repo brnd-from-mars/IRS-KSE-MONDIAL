@@ -1,6 +1,6 @@
 classdef ContinuousWaveLaser < Laser & handle
     properties
-        Power_W (1, 1) {isnumeric}
+        Power_W (1, 1) {isnumeric};
     end
 
     methods

@@ -1,8 +1,8 @@
 classdef PulsedLaser < Laser & handle
     properties
-        PulseEnergy_J (1, 1) {isnumeric}
-        PulseLength_s (1, 1) {isnumeric}
-        PulseFrequency_Hz (1, 1) {isnumeric}
+        PulseEnergy_J (1, 1) {isnumeric};
+        PulseLength_s (1, 1) {isnumeric};
+        PulseFrequency_Hz (1, 1) {isnumeric};
     end
 
     methods

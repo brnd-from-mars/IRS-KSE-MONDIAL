@@ -1,6 +1,5 @@
 classdef PulsedDIAL < DIAL & handle
     properties
-        
     end
 
     methods

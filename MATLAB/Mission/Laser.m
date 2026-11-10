@@ -1,12 +1,12 @@
 classdef Laser < SWaP & handle
     properties
-        Type (1, 1) LaserType
+        Type (1, 1) LaserType;
     end
 
     methods
         function self = Laser(type)
             arguments
-                type (1, 1) LaserType = LaserType.Pulsed
+                type (1, 1) LaserType = LaserType.Pulsed;
             end
             
             self = self@SWaP([200 190  62; ...
