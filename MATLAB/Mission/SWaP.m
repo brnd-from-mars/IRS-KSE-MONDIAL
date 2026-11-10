@@ -25,5 +25,14 @@ classdef SWaP < handle
                 self.PeakPower_W = avgPower_W;
             end
         end
+
+        function OutputSWaPSummary(self)
+            fprintf("%s SWaP\n", class(self));
+            fprintf("Volume: %.0f mm^3\n", sum(prod((self.Size_mm), 1)));
+            fprintf("Mass: %.3f kg\n", self.Mass_kg);
+            fprintf("Avg. Power: %.3f kg\n", self.AvgPower_W);
+            fprintf("Peak Power: %.3f kg\n", self.PeakPower_W);
+            fprintf("\n");
+        end
     end
 end

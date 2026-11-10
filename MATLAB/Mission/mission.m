@@ -12,5 +12,10 @@ telescope = Telescope(0.8, 0.22e-3, 0.15, 0.5);
 % pulsed_dial = PulsedDIAL(pulsed_laser, hgcdte_apd, telescope);
 % disp(pulsed_dial.CalculatePerformance(10, 400e3)*1e9);
 
-cw_dial = ContinuousWaveDIAL(cw_laser, si_spad, telescope);
-disp(cw_dial.CalculatePerformance(10, 400e3)*1e9);
+dial = ContinuousWaveDIAL(cw_laser, si_spad, telescope);
+fprintf("CW DIAL Performance: %.3f bbp\n", dial.CalculatePerformance(10, 400e3)*1e9);
+fprintf("\n");
+
+dial.Laser.OutputSWaPSummary();
+dial.Detector.OutputSWaPSummary();
+dial.Telescope.OutputSWaPSummary();
