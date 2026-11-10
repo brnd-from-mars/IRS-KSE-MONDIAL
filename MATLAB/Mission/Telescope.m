@@ -10,7 +10,7 @@ classdef Telescope < SWaP & handle
         function self = Telescope(opticalEfficiency, fov_rad, aperture_m2, filterFWHM_nm)
             arguments
                 opticalEfficiency (1, 1) {isnumeric} = 0.8
-                fov_rad (1, 1) {isnumeric} = 0.22e-3
+                fov_rad (1, 1) {isnumeric} = 220e-6
                 aperture_m2 (1, 1) {isnumeric} = 0.15
                 filterFWHM_nm (1, 1) {isnumeric} = 0.5
             end
