@@ -1,15 +1,16 @@
 clear;
 clc;
 
-pulsed_laser = PulsedLaser(2e-3, 15e-9, 50);
-% cw_laser = ContinuousWaveLaser(2);
+% pulsed_laser = PulsedLaser(2e-3, 15e-9, 50);
+cw_laser = ContinuousWaveLaser(2);
 
-hgcdte_apd = HgCdTeAPD(0.9, 1.05, 0.5e-15);
-% si_spad = SiSPAD(0.5, 1, 10);
+% hgcdte_apd = HgCdTeAPD(0.9, 1.05, 0.5e-15);
+si_spad = SiSPAD(0.5, 1, 10);
 
 telescope = Telescope(0.8, 0.22e-3, 0.15, 0.5);
 
+% pulsed_dial = PulsedDIAL(pulsed_laser, hgcdte_apd, telescope);
+% disp(pulsed_dial.CalculatePerformance(10, 400e3)*1e9);
 
-pulsed_dial = PulsedDIAL(pulsed_laser, hgcdte_apd, telescope);
-
-disp(pulsed_dial.CalculatePerformance(10, 400e3)*1e9);
+cw_dial = ContinuousWaveDIAL(cw_laser, si_spad, telescope);
+disp(cw_dial.CalculatePerformance(10, 400e3)*1e9);

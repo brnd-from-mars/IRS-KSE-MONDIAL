@@ -24,5 +24,9 @@ classdef DIAL < handle
             self.Detector = detector;
             self.Telescope = telescope;
         end
+
+        function sigma = CalculatePerformance(~, ~, ~)
+            sigma = 0;
+        end
     end
 end

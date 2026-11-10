@@ -21,9 +21,6 @@ classdef PulsedDIAL < DIAL & handle
             SNR_on = N_on ./ sqrt(N_on + N_amb + N_det);
             SNR_off = N_off ./ sqrt(N_off + N_amb + N_det);
 
-            disp(SNR_on);
-            disp(SNR_off);
-
             sigma = (DIAL.XN2O ./ (2*DIAL.DAOD)) .* sqrt((SNR_on.^(-2) + SNR_off.^(-2)) ./ M);
         end
     end
