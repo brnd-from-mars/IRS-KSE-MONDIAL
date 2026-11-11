@@ -2,7 +2,9 @@ clear;
 clc;
 
 
-%% Component definition
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Component definition
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 telescope = Telescope(0.8, 0.22e-3, 0.15, 0.5);
 
 pulsed_laser = PulsedLaser(2e-3, 15e-9, 50);
@@ -17,7 +19,10 @@ cryocooler = Cryocooler();
 upconversion_unit = UpconversionUnit(0.1);
 
 
-%% System assembly
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% System assembly
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 dial1 = PulsedDIAL(telescope, pulsed_laser, hgcdte_apd, cryocooler);
 fprintf("Pulsed DIAL w/ Crypcooling Performance: %.3f bbp\n\n", dial1.CalculatePerformance(10, 400e3)*1e9);
 dial1.Telescope.OutputSWaPSummary();
