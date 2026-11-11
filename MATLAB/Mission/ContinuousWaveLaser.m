@@ -15,7 +15,8 @@ classdef ContinuousWaveLaser < Laser & handle
         end
 
         function SetPower(self, power_W)
-            self.Power_W = clip(power_W, 0, 2);
+            self.Power_W = power_W;
+
             self.AvgPower_W = 371 * (self.Power_W / 2);
             self.PeakPower_W = 371 * (self.Power_W / 2);
         end

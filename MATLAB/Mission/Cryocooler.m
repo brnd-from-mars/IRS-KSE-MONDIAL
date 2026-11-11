@@ -7,7 +7,7 @@ classdef Cryocooler < SWaP & handle
             arguments
             end
 
-            self = self@SWaP([0 0 0]', 0, 0, 0);
+            self = self@SWaP([110 110 55]', 1.2, 8, 8);
         end
     end
 end

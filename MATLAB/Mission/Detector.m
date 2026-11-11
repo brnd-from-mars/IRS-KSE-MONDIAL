@@ -14,16 +14,24 @@ classdef Detector < SWaP & handle
     end
 
     methods
-        function self = Detector(type, wavelength_m)
+        function self = Detector(type, wavelength_m, quantumEfficiency, noiseFactor, noiseEquivalentPower_W_sqrtHz, darkCurrent_cnt_s)
             arguments
                 type DetectorType = DetectorType.HgCdTeAPD;
                 wavelength_m {isnumeric} = 0.0;
+                quantumEfficiency {isnumeric} = 0.0;
+                noiseFactor {isnumeric} = 0.0;
+                noiseEquivalentPower_W_sqrtHz {isnumeric} = 0.0;
+                darkCurrent_cnt_s {isnumeric} = 0;
             end
 
             self = self@SWaP([0 0 0]', 0, 0, 0);
 
             self.Type = type;
             self.Wavelength_m = wavelength_m;
+            self.QuantumEfficiency = clip(quantumEfficiency, 0, 1);
+            self.NoiseFactor = noiseFactor;
+            self.NoiseEquivalentPower_W_sqrtHz = noiseEquivalentPower_W_sqrtHz;
+            self.DarkCurrent_cnt_s = darkCurrent_cnt_s;
         end
 
         function phe_cnt_s = EnergyToPhotoElectrons(self, energy_J)
