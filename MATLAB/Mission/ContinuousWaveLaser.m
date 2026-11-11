@@ -1,12 +1,12 @@
 classdef ContinuousWaveLaser < Laser & handle
     properties
-        Power_W (1, 1) {isnumeric};
+        Power_W {isnumeric};
     end
 
     methods
         function self = ContinuousWaveLaser(power_W)
             arguments
-                power_W (1, 1) {isnumeric} = 2e-3;
+                power_W {isnumeric} = 2e-3;
             end
 
             self = self@Laser(LaserType.ContinousWave);

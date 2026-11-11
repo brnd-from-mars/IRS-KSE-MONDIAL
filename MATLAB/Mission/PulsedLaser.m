@@ -1,16 +1,16 @@
 classdef PulsedLaser < Laser & handle
     properties
-        PulseEnergy_J (1, 1) {isnumeric};
-        PulseLength_s (1, 1) {isnumeric};
-        PulseFrequency_Hz (1, 1) {isnumeric};
+        PulseEnergy_J {isnumeric};
+        PulseLength_s {isnumeric};
+        PulseFrequency_Hz {isnumeric};
     end
 
     methods
         function self = PulsedLaser(pulseEnergy_J, pulseLength_s, pulseFrequency_Hz)
             arguments
-                pulseEnergy_J (1, 1) {isnumeric} = 2e-3;
-                pulseLength_s (1, 1) {isnumeric} = 15e-9;
-                pulseFrequency_Hz (1, 1) {isnumeric} = 50;
+                pulseEnergy_J {isnumeric} = 2e-3;
+                pulseLength_s {isnumeric} = 15e-9;
+                pulseFrequency_Hz {isnumeric} = 50;
             end
 
             self = self@Laser(LaserType.Pulsed);

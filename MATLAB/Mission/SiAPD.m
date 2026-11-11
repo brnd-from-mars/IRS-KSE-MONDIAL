@@ -3,18 +3,18 @@ classdef SiAPD < Detector & handle
     end
 
     methods
-        function self = SiAPD(quantumEfficiency, noiseFactor, darkCurrent_cnt_s)
+        function self = SiAPD(quantumEfficiency, noiseFactor, noiseEquivalentPower_W_sqrtHz)
             arguments
-                quantumEfficiency (1, 1) {isnumeric} = 0.5;
-                noiseFactor (1, 1) {isnumeric} = 1.0;
-                darkCurrent_cnt_s (1, 1) {isnumeric} = 10;
+                quantumEfficiency {isnumeric} = 0.9;
+                noiseFactor {isnumeric} = 1.05;
+                noiseEquivalentPower_W_sqrtHz {isnumeric} = 0.5e-15;
             end
 
             self = self@Detector(DetectorType.SiAPD, 862e-9);
 
             self.QuantumEfficiency = clip(quantumEfficiency, 0, 1);
             self.NoiseFactor = noiseFactor;
-            self.DarkCurrent_cnt_s = darkCurrent_cnt_s;
+            self.NoiseEquivalentPower_W_sqrtHz = noiseEquivalentPower_W_sqrtHz;
         end
     end
 end

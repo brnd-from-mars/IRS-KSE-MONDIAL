@@ -1,11 +1,11 @@
 classdef Detector < SWaP & handle
     properties
-        Type (1, 1) DetectorType;
-        Wavelength_m (1, 1) {isnumeric} = 0.0;
-        QuantumEfficiency (1, 1) {isnumeric} = 0.0;
-        NoiseFactor (1, 1) {isnumeric} = 0.0;
-        NoiseEquivalentPower_W_sqrtHz (1, 1) {isnumeric} = 0.0;
-        DarkCurrent_cnt_s (1, 1) {isnumeric} = 0.0;
+        Type DetectorType;
+        Wavelength_m {isnumeric} = 0.0;
+        QuantumEfficiency {isnumeric} = 0.0;
+        NoiseFactor {isnumeric} = 0.0;
+        NoiseEquivalentPower_W_sqrtHz {isnumeric} = 0.0;
+        DarkCurrent_cnt_s {isnumeric} = 0.0;
     end
 
     properties (Constant, Access = protected)
@@ -16,8 +16,8 @@ classdef Detector < SWaP & handle
     methods
         function self = Detector(type, wavelength_m)
             arguments
-                type (1, 1) DetectorType = DetectorType.HgCdTeAPD;
-                wavelength_m (1, 1) {isnumeric} = 0.0;
+                type DetectorType = DetectorType.HgCdTeAPD;
+                wavelength_m {isnumeric} = 0.0;
             end
 
             self = self@SWaP([0 0 0]', 0, 0, 0);
