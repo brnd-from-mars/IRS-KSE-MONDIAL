@@ -1,6 +1,6 @@
 classdef UpconversionUnit < SWaP & handle
     properties
-        QuantumEfficiency {isnumeric} = 0.0;
+        QuantumEfficiency {isnumeric};
     end
 
     methods
