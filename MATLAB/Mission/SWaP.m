@@ -38,6 +38,26 @@ classdef SWaP < handle
             end
         end
 
+        function UpdateSWaPCollection(self)
+            self.Size_mm = [];
+            self.Mass_kg = 0.0;
+            self.AvgPower_W = 0.0;
+            self.PeakPower_W = 0.0;
+
+            attributes = properties(self);
+            for i = 1:length(attributes)
+                property = self.(attributes{i});
+                if and(isa(property, 'SWaP'), ~isempty(property))
+                    if any(property.Size_mm)
+                        self.Size_mm = [self.Size_mm property.Size_mm];
+                    end
+                    self.Mass_kg = self.Mass_kg + property.Mass_kg;
+                    self.AvgPower_W = self.AvgPower_W + property.AvgPower_W;
+                    self.PeakPower_W = self.PeakPower_W + property.PeakPower_W;
+                end
+            end
+        end
+
         function OutputSWaPSummary(self)
             fprintf("%s SWaP\n", class(self));
             fprintf("    Volume: %.3f l\n", sum(prod((self.Size_mm*1e-2), 1)));

@@ -1,4 +1,4 @@
-classdef DIAL < handle
+classdef DIAL < SWaP & handle
     properties
         Type LaserType;
         Telescope Telescope;
@@ -59,6 +59,8 @@ classdef DIAL < handle
             self.Detector = detector;
             self.Cryocooler = cryocooler;
             self.UpconversionUnit = upconversionUnit;
+
+            self.UpdateSWaPCollection();
         end
 
         function phe = EnergyToPhotoElectrons(self, energy_J)
