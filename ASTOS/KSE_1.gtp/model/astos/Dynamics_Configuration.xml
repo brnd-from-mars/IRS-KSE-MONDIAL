@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
-<Dynamics_Configuration xmlns="http://www.astos.de/schema/astos/9.36/scenario" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.astos.de/schema/astos/9.36/scenario Scenario.xsd" checksum="a2604326248">
+<Dynamics_Configuration xmlns="http://www.astos.de/schema/astos/9.36/scenario" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.astos.de/schema/astos/9.36/scenario Scenario.xsd" checksum="a1682693038">
 	<Mission_Start_Date>
 		<Time_Standard>TT</Time_Standard>
 		<Date_Format>Calendar_Date</Date_Format>
@@ -159,8 +159,8 @@
 		<ID>Phase_1</ID>
 		<Description></Description>
 		<Phase_End>
-			<Value>2700.0</Value>
-			<Unit>Minute</Unit>
+			<Value>30.0</Value>
+			<Unit>Day</Unit>
 		</Phase_End>
 		<Vehicle_Configurations>
 			<Item>
