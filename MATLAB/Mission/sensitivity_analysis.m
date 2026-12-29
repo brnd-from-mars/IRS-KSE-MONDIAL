@@ -1,5 +1,6 @@
 clear;
 clc;
+close all;
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -36,7 +37,45 @@ for i = 0:length(dial_puls_cryo_params)
     end
 end
 
+rgb = @(hex) reshape(sscanf(hex, '%2x'), 1, []) / 255;
+
+C.primary   = rgb('047857');
+C.secondary = rgb('0A2540');
+C.alert     = rgb('EF4444');
+C.text      = rgb('044D37');
+C.bg        = rgb('E4F2EB');
+C.order     = [C.secondary; C.alert];
+
+% Apply defaults to this figure only.
+fig = figure('Color', C.bg);
+
+set(fig, ...
+    'DefaultAxesColorOrder',      C.order, ...
+    'DefaultAxesColor',           C.bg, ...
+    'DefaultAxesXColor',          C.primary, ...
+    'DefaultAxesYColor',          C.primary, ...
+    'DefaultTextColor',           C.text, ...
+    'DefaultLegendTextColor',     C.text, ...
+    'DefaultAxesFontSize',        11, ...
+    'DefaultAxesTitleFontWeight', 'bold', ...
+    'DefaultAxesLineWidth',       0.8, ...
+    'DefaultLineLineWidth',       2.0, ...
+    'DefaultAxesBox',             'off', ...
+    'DefaultAxesTickDir',         'out', ...
+    'DefaultAxesYGrid',           'on', ...
+    'DefaultAxesGridColor',       C.text, ...
+    'DefaultAxesGridAlpha',       0.15);
+
+ax = axes('Parent', fig);
+
+
 disp(performance);
 sensitivity = (performance - performance(1)) / performance(1) / variation;
 bar(["baseline", dial_puls_cryo_params], sensitivity*100);
+
 ylim([-110, 110]);
+xlabel("Parameter", "FontWeight", "bold");
+ylabel("Sensitivity [%]", "FontWeight", "bold");
+% xlim([0, 20]);
+ylim([-100, 100]);
+grid on;
