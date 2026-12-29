@@ -7,9 +7,8 @@ close all;
 % Component definition
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-aperture = 0.30;
+aperture = 0.15;
 
-% aperture = 0.1:0.01:1.0;
 telescope = Telescope(0.8, 220e-6, aperture, 0.5);
 
 pulsed_laser = PulsedLaser(2e-3, 15e-9, 50);
@@ -28,10 +27,8 @@ upconversion_unit = UpconversionUnit(0.1);
 % System assembly
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-% tint = 0.0001:0.01:20;
 tint = 10;
 
-% range = 250e3:10e3:1000e3;
 range = 500e3;
 
 dial1 = PulsedDIAL(telescope, pulsed_laser, hgcdte_apd, cryocooler);
